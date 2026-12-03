@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Easy Phone</title>
+<meta name="description" content="Easy Phone: a large, simple phone interface for calls, messages, photos and a calendar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%9E%3C/text%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFDF8;--ink:#111;--soft:#EDE8DC;--line:#222;--call:#0B6B3A;--msg:#0A4FA3;--pic:#7A2E8E;--cal:#A83F00;--end:#B00020;--me:#D6E6FF;--them:#EDE8DC;--page:#d9d4c8;--s:1;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101010;--ink:#fff;--soft:#2a2a2a;--line:#eee;--me:#17386b;--them:#2a2a2a;--page:#000;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(16px*var(--s))}
+html,body{height:100%;margin:0}
+body{background:var(--page);font-family:'Atkinson Hyperlegible',Verdana,sans-serif;color:var(--ink);font-size:1.375rem;display:flex;justify-content:center;align-items:center;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#phone{width:100%;max-width:440px;height:100%;max-height:880px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media(min-width:520px){#phone{height:92%;border:6px solid var(--line);border-radius:36px}}
+header{display:flex;align-items:center;gap:.6rem;padding:.7rem;border-bottom:4px solid var(--line);flex:none}
+header h1{margin:0;font-size:1.5rem;flex:1;text-align:center;padding-right:5rem}
+#app{flex:1;min-height:0;display:flex;flex-direction:column}
+main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.9rem .9rem 2rem}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;border:3px solid var(--line);background:var(--soft);border-radius:18px;min-height:4rem;padding:.5rem 1rem}
+button:focus-visible,textarea:focus-visible{outline:5px solid #FFB000;outline-offset:2px}
+button:active{transform:scale(.97)}
+.back{min-height:3.6rem;min-width:5rem;font-size:1.15rem}
+.big{width:100%;min-height:5rem;font-size:1.4rem;margin-bottom:.8rem}
+.solid{color:#fff;border-color:transparent}
+.green{background:var(--call)}.blue{background:var(--msg)}.purple{background:var(--pic)}.orange{background:var(--cal)}.red{background:var(--end)}
+.time{font-size:3.6rem;font-weight:700;text-align:center;line-height:1}
+.date{text-align:center;font-size:1.5rem;margin:.3rem 0 1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:9.5rem;font-size:1.6rem;border-radius:24px}
+.tile span{font-size:3rem;line-height:1}
+.row{display:flex;align-items:center;gap:.9rem;width:100%;text-align:left;margin-bottom:.8rem;min-height:5.5rem;font-size:1.4rem}
+.av{font-size:2.6rem;flex:none}
+.row small{display:block;font-weight:400;font-size:1rem}
+.bubble{padding:.7rem .9rem;border-radius:18px;margin:.5rem 0;max-width:88%;font-size:1.25rem;line-height:1.35;border:2px solid var(--line)}
+.me{background:var(--me);margin-left:auto}.them{background:var(--them)}
+.bubble b{display:block;font-size:.9rem}
+.photo small{font-size:1.2rem;font-weight:700;line-height:1.15;text-align:center;padding:0 .3rem;color:#111}
+.photo{aspect-ratio:1;display:flex;flex-direction:column;gap:.2rem;align-items:center;justify-content:center;font-size:4rem;border-radius:18px;border:3px solid var(--line);min-height:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.chips button{min-height:3.4rem;font-size:1.1rem;border-radius:30px}
+textarea{width:100%;font:inherit;font-size:1.3rem;min-height:5rem;border:3px solid var(--line);border-radius:14px;padding:.6rem;background:var(--bg);color:var(--ink)}
+.two{display:flex;gap:.6rem}.two>*{flex:1}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin-bottom:.8rem}
+.days button{min-height:3.8rem;padding:.1rem;font-size:.72rem;border-radius:12px}
+.days .on{background:var(--cal);color:#fff;border-color:transparent}
+.ev{border:3px solid var(--line);border-left:14px solid var(--cal);border-radius:14px;padding:.7rem .9rem;margin-bottom:.7rem;font-size:1.3rem}
+.ev b{display:block;font-size:1.6rem}
+.center{text-align:center}
+.huge{font-size:5rem;margin:.5rem 0}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.keys button{font-size:2rem;min-height:4.4rem}
+.num{font-size:2.2rem;text-align:center;min-height:3rem;font-weight:700;margin:.3rem 0}
+.size{display:flex;gap:.6rem;margin-top:.5rem}.size button{flex:1;min-height:3.4rem;font-size:1.1rem}
+input,select{font:inherit;font-size:1.3rem;width:100%;min-height:4rem;border:3px solid var(--line);border-radius:14px;padding:.5rem .7rem;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible{outline:5px solid #FFB000;outline-offset:2px}
+.lab{display:block;font-weight:700;font-size:1.3rem;margin:1rem 0 .35rem}
+.chips button.sel{background:var(--ink);color:var(--bg)}
+.chips button.sw{color:#111;font-size:2rem;min-width:4.2rem;border-radius:16px}
+.chips button.sw.on{border-width:8px}
+.err{background:var(--end);color:#fff;border-radius:12px;padding:.7rem;font-weight:700;margin-top:.8rem;text-align:center;font-size:1.2rem}
+</style></head>
+<body><div id="phone"><div id="app"></div></div>
+<script>
+const people=[
+{n:'Mary',r:'Daughter',a:'👩',p:'(262) 555-0142'},
+{n:'David',r:'Son',a:'👨',p:'(262) 555-0188'},
+{n:'Tom',r:'Grandson',a:'🧑',p:'(414) 555-0107'},
+{n:'Dr. Patel',r:'Doctor',a:'🩺',p:'(262) 555-0166'},
+{n:'Anna',r:'Neighbor',a:'🏡',p:'(262) 555-0121'}];
+const pics=[['🌷','#F4B6C2','Flowers'],['🐶','#F7D58B','My Dog'],['👨‍👩‍👧','#A8D5BA','Family'],['🎂','#C9B6E8','Birthdays'],['🏞️','#9CCBEA','Trips & Views'],['🐦','#F2A988','Birds']];
+const msgs={Mary:[{f:1,t:'Good morning, Mom! Don’t forget your doctor visit today.'},{f:1,t:'I’ll come by at noon for lunch.'}],
+David:[{f:1,t:'Hi Dad, the game is on Sunday. Want to watch together?'}],
+Tom:[{f:1,t:'Look what I drew at school!',pic:{e:'🖍️',c:'#F7D58B',cap:'My drawing'}}],
+'Dr. Patel':[{f:1,t:'Your appointment is today at 10:00 AM.'}],Anna:[{f:1,t:'I baked cookies. Come over any time!'}]};
+const daily={t:'8:00 AM',x:'Take morning pills',e:'💊'};
+const evs={0:[{t:'10:00 AM',x:'Doctor visit with Dr. Patel',e:'🩺'},{t:'12:00 PM',x:'Lunch with Mary',e:'🍽️'}],
+1:[{t:'2:00 PM',x:'Coffee with Anna',e:'☕'}],3:[{t:'11:00 AM',x:'Hair appointment',e:'💇'}],5:[{t:'1:00 PM',x:'Watch the game with David',e:'📺'}]};
+let st=[{s:'home'}],scale=1,dayOff=0,draft='',timer=null,secs=0,typed='';
+const $=document.getElementById('app'),cur=()=>st[st.length-1];
+const go=(s,o={})=>{st.push({s,...o});draw()},back=()=>{clearInterval(timer);st.pop();draw()},home=()=>{clearInterval(timer);st=[{s:'home'}];draw()};
+function setSize(d){scale=Math.round(Math.min(1.45,Math.max(.85,scale+d))*100)/100;document.documentElement.style.setProperty('--s',scale);draw()}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function hdr(t){return `<header><button class="back" onclick="back()" aria-label="Go back">◀ Back</button><h1>${t}</h1></header>`}
+function dateOf(o){const d=new Date();d.setDate(d.getDate()+o);return d}
+function draw(){
+ const {s,p}=cur();let h='';const om=document.querySelector('main'),sc=om?om.scrollTop:0,same=lastS===s;lastS=s;
+ if(s==='home'){const d=new Date();
+  h=`<main><div class="time">${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</div><div class="date">${d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</div>
+  <div class="grid">
+  <button class="tile solid green" onclick="go('calls')"><span>📞</span>Phone</button>
+  <button class="tile solid blue" onclick="go('msgs')"><span>💬</span>Messages</button>
+  <button class="tile solid orange" onclick="dayOff=0;wk=0;go('cal')"><span>📅</span>Calendar</button>
+  <button class="tile solid purple" onclick="go('photos')"><span>🖼️</span>Photos</button></div>
+  <div class="center" style="margin-top:.9rem">Text size</div><div class="size"><button onclick="setSize(-.15)">A −  Smaller</button><button onclick="setSize(.15)">A +  Bigger</button></div></main>`}
+ else if(s==='calls'){h=hdr('Phone')+`<main>`+people.map((q,i)=>`<button class="row" onclick="go('confirm',{p:people[${i}]})"><span class="av">${q.a}</span><span>${q.n}<small>${q.r}</small></span></button>`).join('')+`<button class="big solid green" onclick="newContact()">➕ Add a contact</button><button class="big" onclick="typed='';go('keys')">🔢 Dial a number</button></main>`}
+ else if(s==='keys'){h=hdr('Dial')+`<main><div class="num">${typed||'&nbsp;'}</div><div class="keys">`+'123456789*0#'.split('').map(k=>`<button onclick="typed+='${k}';draw()">${k}</button>`).join('')+`</div><div class="two" style="margin-top:.7rem"><button onclick="typed=typed.slice(0,-1);draw()">⌫ Erase</button><button class="solid green" onclick="typed&&go('calling',{q:{n:typed,a:'📞',r:''}})">Call</button></div></main>`}
+ else if(s==='confirm'){h=hdr('Call')+`<main class="center"><div class="huge">${p.a}</div><h2 style="font-size:2rem;margin:0">Call ${p.n}?</h2><p>${p.p}</p>
+  <button class="big solid green" onclick="st.pop();go('calling',{q:people.find(x=>x.n==='${p.n}')})">✔ Yes, call</button><button class="big" onclick="back()">✖ No, go back</button></main>`}
+ else if(s==='calling'){const q=cur().q;h=`<main class="center" style="display:flex;flex-direction:column;justify-content:center;min-height:100%"><div class="huge">${q.a}</div><h2 style="font-size:2.2rem;margin:0">${q.n}</h2>
+  <p id="cs" style="font-size:1.5rem">Calling…</p><button class="big" id="sp" onclick="this.textContent=this.dataset.o?'🔈 Speaker off':'🔊 Speaker on';this.dataset.o=this.dataset.o?'':'1'">🔈 Speaker off</button>
+  <button class="big solid red" onclick="home()">📵 End call</button></main>`;
+  clearInterval(timer);secs=0;timer=setInterval(()=>{secs++;const e=document.getElementById('cs');if(!e)return clearInterval(timer);e.textContent=secs<3?'Calling…':'Connected  '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')},1000)}
+ else if(s==='msgs'){h=hdr('Messages')+`<main>`+people.map(q=>{const l=msgs[q.n].slice(-1)[0]||{t:'No messages yet'};return `<button class="row" onclick="draft='';go('thread',{p:people.find(x=>x.n==='${q.n}')})"><span class="av">${q.a}</span><span>${q.n}<small>${l.pic?'📷 Photo':l.t.slice(0,34)+(l.t.length>34?'…':'')}</small></span></button>`}).join('')+`<button class="big solid blue" onclick="newContact()">➕ Add a contact</button></main>`}
+ else if(s==='thread'){const t=msgs[p.n];h=hdr(p.n)+`<main id="m">`+t.map((m,i)=>`<div class="bubble ${m.f?'them':'me'}"><b>${m.f?p.n:'You'}</b>${m.pic?`<div style="margin-bottom:.4rem">${picHTML(m.pic)}</div>`:''}${m.t||''}${m.f&&m.t?`<br><button style="min-height:3rem;margin-top:.4rem" onclick="speak(msgs['${p.n}'][${i}].t)">🔊 Read aloud</button>`:''}</div>`).join('')+
+  `<div class="chips">`+['I’m fine','Love you','Call me','Thank you'].map(c=>`<button onclick="send('${p.n}','${c}')">${c}</button>`).join('')+`</div>
+  <textarea id="d" placeholder="Type your message here" aria-label="Message" oninput="draft=this.value">${draft}</textarea>
+  <div class="two" style="margin-top:.5rem"><button onclick="go('pick',{p:people.find(x=>x.n==='${p.n}')})">📷 Photo</button><button class="solid blue" onclick="send('${p.n}',document.getElementById('d').value)">Send ➤</button></div></main>`}
+ else if(s==='pick'){h=hdr('Send a photo')+`<main><p class="center" style="margin-top:0">Choose a photo group</p><div class="grid">`+groups.map((q,i)=>`<button class="photo" style="background:${q.c}" onclick="go('pickp',{p:people.find(x=>x.n==='${p.n}'),g:${i}})" aria-label="Open ${esc(q.n)}">${q.e}<small>${esc(q.n)}</small><small style="font-weight:400">${q.ph.length} photo${q.ph.length==1?'':'s'}</small></button>`).join('')+`</div></main>`}
+ else if(s==='photos'){h=hdr('Photos')+`<main><div class="grid">`+groups.map((q,i)=>`<button class="photo" style="background:${q.c}" onclick="go('group',{g:${i}})" aria-label="Open ${esc(q.n)}">${q.e}<small>${esc(q.n)}</small><small style="font-weight:400">${q.ph.length} photo${q.ph.length==1?'':'s'}</small></button>`).join('')+`</div><button class="big solid purple" style="margin-top:.9rem" onclick="newGroup()">➕ New photo group</button></main>`}
+ else if(s==='group'){const g=groups[cur().g];h=hdr(g.n)+`<main>${g.ph.length?`<div class="grid">${g.ph.map((q,i)=>tile(q,`go('view',{g:${cur().g},k:${i}})`,'Open '+(q.cap||'photo'))).join('')}</div>`:`<p class="center">No photos here yet.<br>Tap the button below to add one.</p>`}<button class="big solid purple" style="margin-top:.9rem" onclick="newPhoto(${cur().g})">➕ Add a photo</button></main>`}
+ else if(s==='pickp'){const g=groups[cur().g];h=hdr(g.n)+`<main><p class="center" style="margin-top:0">Tap a photo to send to ${p.n}</p>${g.ph.length?`<div class="grid">${g.ph.map((q,i)=>tile(q,`sendPic('${p.n}',groups[${cur().g}].ph[${i}])`,'Send '+(q.cap||'photo'))).join('')}</div>`:'<p class="center">No photos in this group yet.</p>'}</main>`}
+ else if(s==='addph'){h=hdr('Add a photo')+`<main><input id="pf" type="file" accept="image/*" style="display:none" onchange="loadPic(this)"><span class="lab" style="margin-top:0">For the group: ${esc(groups[cur().g].n)}</span>${form.img?`<img src="${form.img}" alt="Your chosen photo" style="width:100%;border-radius:14px;border:3px solid var(--line);margin-bottom:.8rem">`:''}<button class="big solid purple" onclick="document.getElementById('pf').click()">📷 ${form.img?'Choose a different photo':'Take or choose a photo'}</button><span class="lab">Or pick a drawing</span><div class="chips">${PE.map(a=>`<button class="${a===form.e&&!form.img?'sel':''}" style="font-size:2rem" onclick="form.img='';pickF('e','${a}')">${a}</button>`).join('')}</div><label class="lab" for="ph1">What is it? (optional)</label><input id="ph1" value="${esc(form.cap)}" placeholder="Example: Mary and baby" oninput="form.cap=this.value" autocomplete="off">${form.err?`<div class="err">${form.err}</div>`:''}<button class="big solid green" style="margin-top:.8rem" onclick="savePhoto()">✔ Save photo</button><button class="big" onclick="back()">✖ Cancel</button></main>`}
+ else if(s==='view'){const g=groups[cur().g],q=g.ph[cur().k];h=hdr(g.n)+`<main>${picHTML(q,1)}<button class="big solid blue" style="margin-top:.8rem" onclick="go('share',{g:${cur().g},k:${cur().k}})">Send to someone</button></main>`}
+ else if(s==='share'){h=hdr('Send to…')+`<main>`+people.map(q=>`<button class="row" onclick="sendPic('${q.n}',groups[${cur().g}].ph[${cur().k}])"><span class="av">${q.a}</span><span>${q.n}</span></button>`).join('')+`</main>`}
+ else if(s==='addc'){h=hdr('New contact')+`<main><label class="lab" for="f1">Name</label><input id="f1" value="${esc(form.n)}" placeholder="Example: Susan" oninput="form.n=this.value" autocomplete="off"><label class="lab" for="f2">Phone number</label><input id="f2" type="tel" inputmode="tel" value="${esc(form.p)}" placeholder="(262) 555-0100" oninput="form.p=this.value"><label class="lab" for="f3">Who are they? (optional)</label><input id="f3" value="${esc(form.r)}" placeholder="Example: Sister, Friend" oninput="form.r=this.value" autocomplete="off"><span class="lab">Pick a picture</span><div class="chips">${AV.map(a=>`<button class="${a===form.a?'sel':''}" style="font-size:2rem" onclick="pickF('a','${a}')">${a}</button>`).join('')}</div>${form.err?`<div class="err">${form.err}</div>`:''}<button class="big solid green" style="margin-top:.8rem" onclick="saveContact()">✔ Save contact</button><button class="big" onclick="back()">✖ Cancel</button></main>`}
+ else if(s==='addg'){h=hdr('New photo group')+`<main><label class="lab" for="g1">Group name</label><input id="g1" value="${esc(form.n)}" placeholder="Example: Grandkids" oninput="form.n=this.value" autocomplete="off"><span class="lab">Pick a picture</span><div class="chips">${PE.map(a=>`<button class="${a===form.e?'sel':''}" style="font-size:2rem" onclick="pickF('e','${a}')">${a}</button>`).join('')}</div><span class="lab">Pick a color</span><div class="chips">${COL.map((c,i)=>`<button class="sw ${c===form.c?'on':''}" style="background:${c}" aria-label="Color ${i+1}" onclick="pickF('c','${c}')">${c===form.c?'✔':''}</button>`).join('')}</div><div class="photo" style="background:${form.c};max-width:9rem;margin:1rem auto 0">${form.e}<small>${esc(form.n)||'Group name'}</small></div>${form.err?`<div class="err">${form.err}</div>`:''}<button class="big solid purple" style="margin-top:.8rem" onclick="saveGroup()">✔ Save group</button><button class="big" onclick="back()">✖ Cancel</button></main>`}
+ else if(s==='adde'){h=hdr('New appointment')+`<main><label class="lab" for="e1">What is it?</label><input id="e1" value="${esc(form.x)}" placeholder="Example: Dentist" oninput="form.x=this.value" autocomplete="off"><label class="lab" for="e2">Which day?</label><select id="e2" onchange="form.day=this.value">${[...Array(60).keys()].map(o=>`<option value="${o}" ${o==form.day?'selected':''}>${o===0?'Today, ':o===1?'Tomorrow, ':''}${dateOf(o).toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}</option>`).join('')}</select><span class="lab">What time?</span><div class="two"><select aria-label="Hour" onchange="form.h=this.value">${[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>`<option ${String(x)===form.h?'selected':''}>${x}</option>`).join('')}</select><select aria-label="Minutes" onchange="form.m=this.value">${['00','15','30','45'].map(x=>`<option ${x===form.m?'selected':''}>${x}</option>`).join('')}</select><select aria-label="AM or PM" onchange="form.ap=this.value">${['AM','PM'].map(x=>`<option ${x===form.ap?'selected':''}>${x}</option>`).join('')}</select></div><span class="lab">Pick a picture</span><div class="chips">${EE.map(a=>`<button class="${a===form.e?'sel':''}" style="font-size:2rem" onclick="pickF('e','${a}')">${a}</button>`).join('')}</div>${form.err?`<div class="err">${form.err}</div>`:''}<button class="big solid orange" style="margin-top:.8rem" onclick="saveEvent()">✔ Save appointment</button><button class="big" onclick="back()">✖ Cancel</button></main>`}
+ else if(s==='cal'){const d=dateOf(dayOff),l=[daily,...(evs[dayOff]||[])].sort((a,b)=>toMin(a.t)-toMin(b.t));
+  h=hdr('Calendar')+`<main><div class="two" style="margin-bottom:.6rem"><button onclick="wk=Math.max(0,wk-7);dayOff=wk;draw()">◀ Earlier week</button><button onclick="wk+=7;dayOff=wk;draw()">Later week ▶</button></div><div class="days">`+[0,1,2,3,4,5,6].map(i=>wk+i).map(o=>`<button class="${o===dayOff?'on':''}" onclick="dayOff=${o};draw()">${o?dateOf(o).toLocaleDateString([], {weekday:'short'}):'Today'}<br>${dateOf(o).getDate()}</button>`).join('')+`</div>
+  <h2 style="margin:.2rem 0 .7rem;font-size:1.7rem">${dayOff?d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}):'Today, '+d.toLocaleDateString([], {month:'long',day:'numeric'})}</h2>`+
+  l.map(e=>`<div class="ev"><b>${e.e} ${e.t}</b>${e.x}</div>`).join('')+`<button class="big" onclick="speak('${l.map(e=>e.t+', '+e.x).join('. ')}')">🔊 Read my day aloud</button><button class="big solid orange" onclick="newEvent()">➕ Add a date or appointment</button></main>`}
+ $.innerHTML=h;if(same){const nm=document.querySelector('main');if(nm)nm.scrollTop=sc}const m=document.getElementById('m');if(m)m.scrollTop=m.scrollHeight;
+}
+function send(n,t,ph,toast){t=(t||'').trim();if(!t&&!ph)return;const o={f:0,t};if(ph)o.pic=ph;msgs[n].push(o);draft='';
+ st=[{s:'home'},{s:'msgs'},{s:'thread',p:people.find(x=>x.n===n)}];draw();
+ const m=document.getElementById('m');m.insertAdjacentHTML('beforeend','<div class="bubble" style="background:#0B6B3A;color:#fff;font-weight:700;text-align:center;margin:.5rem auto">✔ Sent to '+n+'</div>');m.scrollTop=m.scrollHeight}
+const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const clean=v=>String(v||'').replace(/'/g,'’').replace(/["\\`<>]/g,'').trim();
+let form={},wk=0,lastS='';
+const AV=['👩','👨','👵','👴','👧','👦','🩺','🏡'],COL=['#F4B6C2','#F7D58B','#A8D5BA','#C9B6E8','#9CCBEA','#F2A988'],PE=['🌷','🐶','👨‍👩‍👧','🎂','🏞️','🐦','🐱','🍲','⛪','✈️','🎄','🌻'],EE=['🩺','🍽️','☕','💊','🎂','📞','🚗','⭐','💇','🛒'];
+function toMin(t){let[a,b]=t.split(' ');let[h,m]=a.split(':').map(Number);if(b==='PM'&&h<12)h+=12;if(b==='AM'&&h===12)h=0;return h*60+m}
+function newContact(){form={n:'',r:'',p:'',a:AV[0]};go('addc')}
+function newGroup(){form={n:'',e:PE[0],c:COL[0]};go('addg')}
+function newEvent(){form={x:'',day:dayOff,h:'10',m:'00',ap:'AM',e:EE[0]};go('adde')}
+function pickF(k,v){form[k]=v;form.err='';draw()}
+function err(m){form.err=m;draw()}
+function saveContact(){const n=clean(form.n),ph=clean(form.p);if(!n)return err('Please type a name.');if(!ph)return err('Please type a phone number.');if(people.some(x=>x.n.toLowerCase()===n.toLowerCase()))return err('You already have a contact named '+n+'.');people.push({n,r:clean(form.r)||'Contact',a:form.a,p:ph});msgs[n]=[];back()}
+function saveGroup(){const n=clean(form.n);if(!n)return err('Please type a name for the group.');if(groups.some(x=>x.n.toLowerCase()===n.toLowerCase()))return err('You already have a group named '+n+'.');groups.push({n,e:form.e,c:form.c,ph:[]});back()}
+function saveEvent(){const x=clean(form.x);if(!x)return err('Please type what the appointment is.');const o=+form.day,t=form.h+':'+form.m+' '+form.ap;(evs[o]=evs[o]||[]).push({t,x,e:form.e});dayOff=o;wk=Math.floor(o/7)*7;back()}
+const SAMPLE={Flowers:[['🌷','Tulips'],['🌻','Sunflowers']],'My Dog':[['🐶','Buddy at the park'],['🐕','Buddy asleep']],Family:[['👨‍👩‍👧','Sunday dinner'],['👵','Grandma'],['🧒','Tom at school']],Birthdays:[['🎂','Birthday cake']],'Trips & Views':[['🏞️','Lake view']],Birds:[['🐦','Robin in the yard']]};
+const groups=pics.map(([e,c,n])=>({n,e,c,ph:(SAMPLE[n]||[]).map(([pe,cap])=>({e:pe,c,cap}))}));
+function picHTML(q,big){return q.img?`<img src="${q.img}" alt="${esc(q.cap)}" style="width:100%;border-radius:14px;border:3px solid var(--line);display:block">${q.cap?`<span style="display:block;font-weight:700;margin-top:.3rem">${esc(q.cap)}</span>`:''}`:`<div class="photo" style="background:${q.c};${big?'font-size:9rem':''}">${q.e}<small>${esc(q.cap)}</small></div>`}
+function tile(q,click,lab){return q.img?`<button class="photo" style="padding:0;overflow:hidden;position:relative;background:var(--soft)" onclick="${click}" aria-label="${esc(lab)}"><img src="${q.img}" alt="" style="width:100%;height:100%;object-fit:cover">${q.cap?`<small style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.8);color:#fff;padding:.3rem">${esc(q.cap)}</small>`:''}</button>`:`<button class="photo" style="background:${q.c}" onclick="${click}" aria-label="${esc(lab)}">${q.e}<small>${esc(q.cap)}</small></button>`}
+function newPhoto(gi){form={cap:'',img:'',e:''};go('addph',{g:gi})}
+function loadPic(el){const f=el.files&&el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);form.img=c.toDataURL('image/jpeg',.82);form.e='';form.err='';draw()};im.onerror=()=>err('That file could not be opened. Please choose a photo.');im.src=r.result};r.readAsDataURL(f)}
+function savePhoto(){const g=groups[cur().g];if(!form.img&&!form.e)return err('Please choose a photo first.');g.ph.push(form.img?{img:form.img,cap:clean(form.cap)}:{e:form.e,c:g.c,cap:clean(form.cap)});back()}
+function sendPic(n,q){send(n,'',q)}
+setInterval(()=>{if(cur().s==='home')draw()},30000);draw();
+</script></body></html>
